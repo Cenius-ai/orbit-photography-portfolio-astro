@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4d3020"/>
+      <stop offset="40%" stop-color="#6b4030"/>
+      <stop offset="100%" stop-color="#2d1a10"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#leather)"/>
+  <ellipse cx="600" cy="350" rx="300" ry="200" fill="#8b6040" opacity="0.15"/>
+  <path d="M300 500 Q450 350 600 400 T900 450" stroke="#d4a870" stroke-width="1.5" fill="none" opacity="0.3"/>
+  <path d="M280 480 Q430 330 580 380 T880 430" stroke="#c89860" stroke-width="1" fill="none" opacity="0.2"/>
+  <circle cx="600" cy="400" r="8" fill="#d4a870" opacity="0.2"/>
+  <line x1="400" y1="380" x2="800" y2="420" stroke="#a08050" stroke-width="0.4" opacity="0.15"/>
+  <rect x="0" y="0" width="1200" height="800" fill="none" stroke="#d4a870" stroke-width="0.2" opacity="0.1"/>
+</svg>
