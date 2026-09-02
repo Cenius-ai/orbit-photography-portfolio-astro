@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import CategoryFilter from '../components/CategoryFilter.astro';
+
+const photos = await getCollection('photos');
+const sortedPhotos = photos.sort((a, b) => a.data.order - b.data.order);
+const categories = [...new Set(photos.map(p => p.data.category))].sort();
+---
+
+<BaseLayout title="Orbit — Photography by Elara Voss" description="Cinematic editorial, portrait, and fine-art photography by Elara Voss. Based in Portland, Oregon.">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title reveal">Elara Voss</h1>
+      <p class="hero-sub reveal">
+        Editorial &amp; fine-art photography.<br />
+        Light is the raw material.
+      </p>
+      <div class="hero-rule gold-rule reveal"></div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery-section" id="gallery">
+    <div class="gallery-header reveal">
+      <h2 class="section-title">Selected Work</h2>
+      <p class="label-caps">2022 &mdash; 2025</p>
+    </div>
+    <CategoryFilter categories={categories} />
+    <PhotoGrid photos={sortedPhotos} />
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 8rem 2rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    max-width: 720px;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--foreground);
+  }
+
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted-foreground);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .hero-rule {
+    margin: 2.5rem 0 0;
+  }
+
+  .gallery-section {
+    padding: 2rem 2rem 6rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .gallery-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+    color: var(--foreground);
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      min-height: 60vh;
+      padding: 6rem 1.25rem 2rem;
+    }
+    .gallery-section {
+      padding: 1rem 1.25rem 4rem;
+    }
+    .gallery-header {
+      margin-bottom: 2rem;
+    }
+  }
+</style>

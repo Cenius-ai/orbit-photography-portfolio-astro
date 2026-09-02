@@ -1,0 +1,44 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: string;
+}
+
+const {
+  title,
+  description = 'Orbit — Photographic practice of Elara Voss. Editorial, portrait, and fine-art photography.',
+  image = '/images/photo-01.png',
+  type = 'website',
+} = Astro.props;
+
+const fullTitle = title.includes('Orbit') ? title : `${title} — Orbit`;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content={type} />
+<meta property="og:image" content={new URL(image, Astro.site).href} />
+<meta property="og:site_name" content="Orbit Photography" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(image, Astro.site).href} />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="alternate icon" href="/favicon.svg" />
+
+<script type="application/ld+json" is:inline>
+  {JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": type === 'article' ? 'Article' : 'WebPage',
+    "name": fullTitle,
+    "description": description,
+    ...(type === 'article' ? { "author": { "@type": "Person", "name": "Elara Voss" } } : {}),
+  })}
+</script>

@@ -1,0 +1,109 @@
+---
+---
+
+<footer class="site-footer">
+  <hr class="gold-rule" />
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">Orbit</span>
+      <p class="footer-tagline">The photographic practice of Elara Voss</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Gallery</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="footer-meta">
+      <p>&copy; {new Date().getFullYear()} Orbit. All rights reserved.</p>
+      <p>Portland, Oregon</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 4rem 2rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-top: 1rem;
+  }
+
+  .footer-brand {
+    flex: 1 1 260px;
+  }
+
+  .footer-logo {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--foreground);
+  }
+
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+    margin-top: 0.35rem;
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  .footer-nav a {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    transition: color 300ms var(--ease-editorial);
+  }
+
+  .footer-nav a:hover {
+    color: var(--foreground);
+  }
+
+  .footer-meta {
+    flex: 1 1 200px;
+    text-align: right;
+  }
+
+  .footer-meta p {
+    font-size: 0.7rem;
+    color: var(--muted-foreground);
+    margin: 0;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 640px) {
+    .site-footer {
+      padding: 2rem 1.25rem 2rem;
+    }
+    .footer-inner {
+      flex-direction: column;
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .footer-nav {
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .footer-meta {
+      text-align: center;
+    }
+    .footer-meta p {
+      display: inline;
+    }
+    .footer-meta p:first-child::after {
+      content: ' · ';
+    }
+  }
+</style>

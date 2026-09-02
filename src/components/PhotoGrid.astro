@@ -1,0 +1,122 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import OptimizedImage from './OptimizedImage.astro';
+
+interface Props {
+  photos: CollectionEntry<'photos'>[];
+}
+
+const { photos } = Astro.props;
+---
+
+<div class="photo-grid" id="photo-grid">
+  {photos.map((photo) => (
+    <a
+      href={`/photo/${photo.slug}`}
+      class="photo-card reveal tick-panel"
+      data-category={photo.data.category}
+    >
+      <div class="photo-image-wrap">
+        <OptimizedImage
+          src={photo.data.src}
+          alt={photo.data.alt}
+          width={600}
+          height={400}
+          loading="lazy"
+          sizes="(max-width: 768px) 100vw, 50vw"
+          class="photo-image img-reveal"
+        />
+      </div>
+      <div class="photo-info">
+        <h3 class="photo-title">{photo.data.title}</h3>
+        <span class="label-caps">{photo.data.category}</span>
+      </div>
+    </a>
+  ))}
+</div>
+
+<style>
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem 2.5rem;
+  }
+
+  .photo-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 12px;
+  }
+
+  .photo-card:nth-child(3n+1) {
+    margin-top: 4rem;
+  }
+
+  .photo-image-wrap {
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    background: var(--muted);
+    position: relative;
+  }
+
+  .photo-image-wrap :global(img),
+  .photo-image-wrap :global(picture) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .photo-image-wrap :global(.img-reveal) {
+    transition: transform 600ms var(--ease-editorial), filter 600ms var(--ease-editorial);
+    filter: saturate(0.15);
+  }
+
+  .photo-card:hover .photo-image-wrap :global(.img-reveal) {
+    filter: saturate(1);
+    transform: scale(1.04);
+  }
+
+  .photo-info {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .photo-title {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--foreground);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .photo-card:hover .photo-title {
+    color: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .photo-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem 0;
+    }
+
+    .photo-card:nth-child(3n+1) {
+      margin-top: 0;
+    }
+
+    .photo-card:nth-child(even) {
+      margin-left: 0;
+    }
+  }
+
+  @media (min-width: 769px) {
+    .photo-card:nth-child(even) {
+      margin-top: 2.5rem;
+    }
+  }
+</style>

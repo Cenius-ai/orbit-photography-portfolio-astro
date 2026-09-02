@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import OptimizedImage from '../../components/OptimizedImage.astro';
+
+export async function getStaticPaths() {
+  const photos = await getCollection('photos');
+  return photos.map((photo) => ({
+    params: { slug: photo.slug },
+    props: { photo },
+  }));
+}
+
+interface Props {
+  photo: CollectionEntry<'photos'>;
+}
+
+const { photo } = Astro.props;
+const allPhotos = (await getCollection('photos')).sort((a, b) => a.data.order - b.data.order);
+const currentIndex = allPhotos.findIndex((p) => p.slug === photo.slug);
+const prevPhoto = currentIndex > 0 ? allPhotos[currentIndex - 1] : null;
+const nextPhoto = currentIndex < allPhotos.length - 1 ? allPhotos[currentIndex + 1] : null;
+---
+
+<BaseLayout
+  title={`${photo.data.title} — Orbit`}
+  description={photo.data.description || photo.data.alt}
+  image={photo.data.src}
+  type="article"
+>
+  <article class="photo-detail">
+    <div class="photo-hero tick-panel reveal">
+      <OptimizedImage
+        src={photo.data.src}
+        alt={photo.data.alt}
+        width={1200}
+        height={800}
+        loading="eager"
+        sizes="(max-width: 1200px) 100vw, 1200px"
+        class="photo-full img-reveal"
+      />
+    </div>
+
+    <div class="photo-meta reveal">
+      <div class="meta-main">
+        <h1 class="photo-heading">{photo.data.title}</h1>
+        <span class="label-caps">{photo.data.category}</span>
+        {photo.data.dateTaken && (
+          <time class="photo-date label-caps" datetime={photo.data.dateTaken.toISOString().split('T')[0]}>
+            {photo.data.dateTaken.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </time>
+        )}
+      </div>
+      {photo.data.description && (
+        <div class="photo-description">
+          <p>{photo.data.description}</p>
+        </div>
+      )}
+    </div>
+
+    <hr class="gold-rule reveal" />
+
+    <nav class="photo-nav reveal" aria-label="Photo navigation">
+      {prevPhoto ? (
+        <a href={`/photo/${prevPhoto.slug}`} class="nav-arrow prev" title={prevPhoto.data.title}>
+          <span class="arrow-icon">&larr;</span>
+          <span class="nav-label">
+            <span class="label-caps">Previous</span>
+            <span class="nav-title">{prevPhoto.data.title}</span>
+          </span>
+        </a>
+      ) : <span class="nav-arrow placeholder" />}
+      <a href="/" class="nav-back label-caps">All Work</a>
+      {nextPhoto ? (
+        <a href={`/photo/${nextPhoto.slug}`} class="nav-arrow next" title={nextPhoto.data.title}>
+          <span class="nav-label">
+            <span class="label-caps">Next</span>
+            <span class="nav-title">{nextPhoto.data.title}</span>
+          </span>
+          <span class="arrow-icon">&rarr;</span>
+        </a>
+      ) : <span class="nav-arrow placeholder" />}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .photo-detail {
+    padding: 7rem 2rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .photo-hero {
+    padding: 12px;
+    margin-bottom: 3rem;
+  }
+
+  .photo-full {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 80vh;
+    object-fit: contain;
+    background: var(--muted);
+  }
+
+  .photo-hero :global(img),
+  .photo-hero :global(picture) {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 80vh;
+    object-fit: contain;
+    background: var(--muted);
+  }
+
+  .photo-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2rem;
+  }
+
+  .meta-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .photo-heading {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    color: var(--foreground);
+    letter-spacing: -0.02em;
+  }
+
+  .photo-date {
+    color: var(--muted-foreground);
+  }
+
+  .photo-description {
+    font-family: var(--font-body);
+    line-height: 1.75;
+  }
+
+  .photo-description p {
+    color: var(--muted-foreground);
+    font-size: 1.05rem;
+  }
+
+  .photo-nav {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: 1rem;
+  }
+
+  .nav-arrow {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+    flex: 1;
+    transition: color 300ms var(--ease-editorial);
+  }
+
+  .nav-arrow:hover {
+    color: var(--accent);
+  }
+
+  .nav-arrow.next {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .nav-arrow.placeholder {
+    flex: 1;
+    visibility: hidden;
+  }
+
+  .arrow-icon {
+    font-size: 1.25rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .nav-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .nav-title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--foreground);
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-back {
+    text-decoration: none;
+    color: var(--muted-foreground);
+    padding: 0.5rem 0;
+    transition: color 300ms var(--ease-editorial);
+  }
+
+  .nav-back:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .photo-detail {
+      padding: 5rem 1.25rem 3rem;
+    }
+    .photo-meta {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .photo-nav {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+    }
+    .nav-arrow.next {
+      justify-content: flex-start;
+      text-align: left;
+    }
+    .nav-arrow.placeholder {
+      display: none;
+    }
+  }
+</style>

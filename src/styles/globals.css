@@ -1,0 +1,204 @@
+/* Abril Fatface + Lora — loaded via @fontsource */
+@import '@fontsource/abril-fatface/400.css';
+@import '@fontsource/lora/400.css';
+@import '@fontsource/lora/500.css';
+@import '@fontsource/lora/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --card: #ffffff;
+  --ring: #3d2dd6;
+  --muted: #ebedf1;
+  --accent: #3d2dd6;
+  --border: #dcdee2;
+  --primary: #3d2dd6;
+  --on-accent: #ffffff;
+  --secondary: #ebedf1;
+  --background: #f8fafe;
+  --foreground: #111318;
+  --on-primary: #ffffff;
+  --destructive: #c9302d;
+  --on-secondary: #111318;
+  --on-destructive: #ffffff;
+  --card-foreground: #111318;
+  --muted-foreground: #60636a;
+  --font-heading: 'Abril Fatface', serif;
+  --font-body: 'Lora', serif;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --hairline: 1px solid var(--border);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-reveal: 500ms;
+}
+
+.dark {
+  --card: #1a1c22;
+  --ring: #6b5cf0;
+  --muted: #2a2d35;
+  --accent: #6b5cf0;
+  --border: #353840;
+  --primary: #6b5cf0;
+  --on-accent: #ffffff;
+  --secondary: #2a2d35;
+  --background: #0d0e12;
+  --foreground: #e8e9ed;
+  --on-primary: #ffffff;
+  --destructive: #e5534b;
+  --on-secondary: #e8e9ed;
+  --on-destructive: #ffffff;
+  --card-foreground: #e8e9ed;
+  --muted-foreground: #8b8d97;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-body);
+    color: var(--foreground);
+    background-color: var(--background);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 1rem;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  h1 { font-size: clamp(2.5rem, 8vw, 5rem); }
+  h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+  h3 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); }
+
+  p {
+    margin: 0 0 1rem;
+    color: var(--muted-foreground);
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 300ms var(--ease-editorial);
+  }
+
+  a:hover {
+    color: var(--foreground);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .tick-panel {
+    position: relative;
+  }
+
+  .tick-panel::before,
+  .tick-panel::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    pointer-events: none;
+    transition: opacity var(--duration-reveal) var(--ease-editorial);
+  }
+
+  .tick-panel::before {
+    top: 0;
+    left: 0;
+    border-top: 1px solid var(--accent);
+    border-left: 1px solid var(--accent);
+  }
+
+  .tick-panel::after {
+    bottom: 0;
+    right: 0;
+    border-bottom: 1px solid var(--accent);
+    border-right: 1px solid var(--accent);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    clip-path: inset(0 0 100% 0);
+    transition: opacity var(--duration-reveal) var(--ease-editorial),
+                transform var(--duration-reveal) var(--ease-editorial),
+                clip-path var(--duration-reveal) var(--ease-editorial);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0% 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      transition: none;
+      opacity: 1;
+      transform: none;
+      clip-path: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .gold-rule {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #c8a84e 50%, transparent 100%);
+    margin: 2rem 0;
+    opacity: 0.6;
+  }
+
+  .label-caps {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  .img-reveal {
+    transition: transform 600ms var(--ease-editorial), filter 600ms var(--ease-editorial);
+    filter: saturate(0.15);
+  }
+
+  .img-reveal:hover {
+    filter: saturate(1);
+    transform: scale(1.04);
+  }
+}

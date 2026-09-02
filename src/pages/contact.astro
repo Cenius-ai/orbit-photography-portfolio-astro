@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout
+  title="Contact — Orbit"
+  description="Get in touch with Elara Voss for commissions, print inquiries, and collaborations."
+>
+  <div class="contact-page">
+    <div class="contact-hero reveal">
+      <h1 class="contact-title">Contact</h1>
+      <p class="contact-lede">
+        For commissions, print inquiries, and collaborations.<br />
+        I typically respond within 48 hours.
+      </p>
+      <hr class="gold-rule" />
+    </div>
+
+    <div class="contact-layout reveal">
+      <div class="contact-info">
+        <h2 class="info-heading">Studio</h2>
+        <address class="studio-address">
+          <p>Portland, Oregon</p>
+          <p>Available worldwide</p>
+        </address>
+
+        <h2 class="info-heading">Email</h2>
+        <p><a href="mailto:elara@orbit.photo">elara@orbit.photo</a></p>
+
+        <h2 class="info-heading">Follow</h2>
+        <p class="social-links">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://vsco.co" target="_blank" rel="noopener noreferrer">VSCO</a>
+        </p>
+      </div>
+
+      <div class="contact-form-wrap tick-panel">
+        <ContactForm />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact-page {
+    padding: 7rem 2rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .contact-hero {
+    margin-bottom: 3rem;
+  }
+
+  .contact-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--foreground);
+  }
+
+  .contact-lede {
+    font-size: 1.1rem;
+    color: var(--muted-foreground);
+    margin-top: 0.75rem;
+    line-height: 1.7;
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info {
+    font-family: var(--font-body);
+  }
+
+  .info-heading {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--foreground);
+    margin: 2rem 0 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .info-heading:first-child {
+    margin-top: 0;
+  }
+
+  .studio-address {
+    font-style: normal;
+  }
+
+  .studio-address p {
+    margin: 0;
+    color: var(--muted-foreground);
+  }
+
+  .social-links {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .social-links span {
+    color: var(--muted-foreground);
+    opacity: 0.4;
+  }
+
+  .contact-form-wrap {
+    padding: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .contact-page {
+      padding: 5rem 1.25rem 3rem;
+    }
+    .contact-form-wrap {
+      padding: 1.25rem;
+    }
+  }
+</style>

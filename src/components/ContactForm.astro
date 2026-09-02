@@ -1,0 +1,262 @@
+---
+---
+
+<div id="contact-form-container">
+  <form id="contact-form" class="contact-form" method="POST" action="/api/contact">
+    <div class="form-group">
+      <label for="name">Name <span class="required" aria-hidden="true">*</span></label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        required
+        autocomplete="name"
+        placeholder="Your full name"
+        minlength="2"
+        maxlength="200"
+      />
+      <span class="form-error" id="name-error" role="alert"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder="you@example.com"
+        maxlength="254"
+      />
+      <span class="form-error" id="email-error" role="alert"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="subject">Subject</label>
+      <input
+        type="text"
+        id="subject"
+        name="subject"
+        placeholder="Commission inquiry, print request, etc."
+        maxlength="300"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+      <textarea
+        id="message"
+        name="message"
+        required
+        rows="6"
+        placeholder="Tell me about your project&hellip;"
+        minlength="10"
+        maxlength="5000"
+      ></textarea>
+      <span class="form-error" id="message-error" role="alert"></span>
+    </div>
+
+    <button type="submit" class="submit-btn">
+      Send Message
+      <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+    </button>
+  </form>
+
+  <div id="form-success" class="form-success" hidden>
+    <p class="success-message">
+      Thank you for your message. I'll respond within 48 hours.
+    </p>
+  </div>
+
+  <div id="form-error-global" class="form-error-global" hidden role="alert">
+    <p>Something went wrong. Please try again or email me directly at <a href="mailto:elara@orbit.photo">elara@orbit.photo</a>.</p>
+  </div>
+</div>
+
+<style>
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .form-group label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  .required {
+    color: var(--destructive);
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--foreground);
+    background: var(--background);
+    border: 1px solid var(--border);
+    padding: 0.75rem 0.9rem;
+    transition: border-color 300ms var(--ease-editorial), box-shadow 300ms var(--ease-editorial);
+    width: 100%;
+    box-sizing: border-box;
+    line-height: 1.5;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-error {
+    font-size: 0.75rem;
+    color: var(--destructive);
+    min-height: 0;
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--on-accent);
+    background: var(--accent);
+    border: none;
+    padding: 0.9rem 2rem;
+    cursor: pointer;
+    transition: opacity 300ms var(--ease-editorial), transform 300ms var(--ease-editorial);
+    align-self: flex-start;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .submit-btn:hover {
+    opacity: 0.88;
+    transform: translateX(2px);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-arrow {
+    transition: transform 300ms var(--ease-editorial);
+  }
+
+  .submit-btn:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+
+  .form-success {
+    padding: 2rem 0;
+  }
+
+  .success-message {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    color: var(--foreground);
+    margin: 0;
+  }
+
+  .form-error-global {
+    padding: 1rem 0;
+    color: var(--destructive);
+  }
+
+  .form-error-global a {
+    color: var(--destructive);
+    text-decoration: underline;
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const success = document.getElementById('form-success') as HTMLElement | null;
+  const errorGlobal = document.getElementById('form-error-global') as HTMLElement | null;
+
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Clear errors
+      document.querySelectorAll('.form-error').forEach(el => (el as HTMLElement).textContent = '');
+      if (errorGlobal) errorGlobal.hidden = true;
+
+      const formData = new FormData(form);
+      const data: Record<string, string> = {};
+      formData.forEach((value, key) => { data[key] = String(value); });
+
+      // Basic validation
+      let valid = true;
+
+      if (!data.name || data.name.length < 2) {
+        document.getElementById('name-error')!.textContent = 'Please enter your name.';
+        valid = false;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!data.email || !emailRegex.test(data.email)) {
+        document.getElementById('email-error')!.textContent = 'Please enter a valid email address.';
+        valid = false;
+      }
+
+      if (!data.message || data.message.length < 10) {
+        document.getElementById('message-error')!.textContent = 'Please write at least 10 characters.';
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const submitBtn = form.querySelector('.submit-btn') as HTMLButtonElement;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending\u2026';
+      }
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+
+        if (res.ok) {
+          form.hidden = true;
+          if (success) success.hidden = false;
+        } else {
+          if (errorGlobal) errorGlobal.hidden = false;
+        }
+      } catch {
+        if (errorGlobal) errorGlobal.hidden = false;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+        }
+      }
+    });
+  }
+</script>

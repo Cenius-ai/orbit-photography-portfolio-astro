@@ -1,0 +1,95 @@
+---
+interface Props {
+  categories: string[];
+}
+
+const { categories } = Astro.props;
+---
+
+<div class="category-filter reveal" id="category-filter">
+  <button class="filter-btn active" data-category="all" type="button">All</button>
+  {categories.map((cat) => (
+    <button class="filter-btn" data-category={cat} type="button">
+      {cat.charAt(0).toUpperCase() + cat.slice(1)}
+    </button>
+  ))}
+</div>
+
+<style>
+  .category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .filter-btn {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    background: none;
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.25rem;
+    cursor: pointer;
+    transition: all 300ms var(--ease-editorial);
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .filter-btn:hover {
+    color: var(--foreground);
+    border-color: var(--accent);
+  }
+
+  .filter-btn.active {
+    color: var(--on-accent);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .category-filter {
+      gap: 0.35rem;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      font-size: 0.65rem;
+      padding: 0.4rem 0.9rem;
+      min-height: 38px;
+    }
+  }
+</style>
+
+<script>
+  const filterContainer = document.getElementById('category-filter');
+  const grid = document.getElementById('photo-grid');
+
+  if (filterContainer && grid) {
+    filterContainer.addEventListener('click', (e: Event) => {
+      const target = e.target as HTMLElement;
+      const btn = target.closest('.filter-btn') as HTMLElement | null;
+      if (!btn) return;
+
+      filterContainer.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const category = btn.getAttribute('data-category');
+      const cards = grid.querySelectorAll<HTMLElement>('.photo-card');
+
+      cards.forEach((card) => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  }
+</script>
