@@ -42,7 +42,7 @@ See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
 
 ## Architecture
 
-Everything runs out of the box: a Astro codebase (95 files). `./install.sh` gets you from a fresh clone to a running instance with sample data in a single step. Top-level layout: `netlify/`, `public/`, `src/`. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
+Everything runs out of the box: a Astro codebase (84 files). `./install.sh` gets you from a fresh clone to a running instance with sample data in a single step. Top-level layout: `netlify/`, `public/`, `src/`. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
 
 ## Usage guide
 
